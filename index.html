@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="app-viewport" name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026–2027 赤倉溫泉跨年滑雪行前總表</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -98,32 +98,16 @@
       padding: 1.5rem 1.5rem 3.5rem 1.5rem;
     }
 
-    /* Natural mobile fallback if actual viewport < 720px even in desktop mode */
-    @media (max-width: 720px) {
-      body[data-layout="desktop"] .adaptive-grid-2,
-      body[data-layout="desktop"] .adaptive-grid-3,
-      body[data-layout="desktop"] .adaptive-split {
-        grid-template-columns: 1fr;
+    /* In desktop mode on narrow screens/webviews, keep true multi-column desktop layout */
+    @media (max-width: 960px) {
+      body[data-layout="desktop"] {
+        min-width: 1024px;
       }
-      body[data-layout="desktop"] .adaptive-grid-4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      body[data-layout="desktop"] header {
+        min-width: 1024px;
       }
-      body[data-layout="desktop"] .hero-box {
-        height: 240px;
-      }
-      body[data-layout="desktop"] .content-pad {
-        padding: 1rem 1rem 5.5rem 1rem;
-      }
-      body[data-layout="desktop"] #desktop-tab-bar {
-        display: none !important;
-      }
-      body[data-layout="desktop"] #mobile-bottom-nav {
-        display: flex !important;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        border-radius: 0;
+      body[data-layout="desktop"] #app-shell {
+        min-width: 1024px;
       }
     }
 
@@ -204,7 +188,7 @@
     }
 
     /* If user is already on a real phone screen and toggles mobile mode, remove thick bezel */
-    @media (max-width: 480px) {
+    @media (max-width: 767px) {
       body[data-layout="mobile"] #device-stage {
         padding: 0;
       }
@@ -328,7 +312,7 @@
                   </span>
                   <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/90 text-white shadow-sm">
                     <i data-lucide="users" class="w-3.5 h-3.5"></i>
-                    3 位大人（訂房：柏愷）
+                    3 位大人｜奐揚・柏愷・海倫
                   </span>
                 </div>
                 <div>
@@ -336,7 +320,7 @@
                     赤倉溫泉跨年滑雪 × 東京鎌倉
                   </h1>
                   <p class="text-xs sm:text-sm text-sky-100/90 mt-1 max-w-2xl">
-                    4 晚妙高赤倉粉雪＆野雪導覽 ＋ 2 晚東京上野＆江之電鎌倉海岸之旅
+                    三人共用行前總表｜4 晚妙高赤倉滑雪（1/2 分流野雪＆教練課）＋ 2 晚東京上野＆鎌倉
                   </p>
                 </div>
               </div>
@@ -438,15 +422,15 @@
                   <div class="flex items-start gap-3">
                     <span class="w-14 shrink-0 font-bold text-sky-700 bg-sky-50 px-2 py-1 rounded-md text-center">12/31</span>
                     <div>
-                      <div class="font-bold text-slate-800">桃園 → 成田 → 上野＆御茶之水 → 長野 → 赤倉</div>
-                      <div class="text-slate-500 mt-0.5">Skyliner 刷臉進上野、御茶之水買雪鞋/固定器、14:58 新幹線往長野</div>
+                      <div class="font-bold text-slate-800">新竹日豪 1250 → 桃園 → 成田 → 上野分組 → 長野 → 赤倉</div>
+                      <div class="text-slate-500 mt-0.5">抵上野後分組：奐揚拖雪板袋直奔御茶之水買雪具；柏愷＆海倫上野用餐逛街；14:58 新幹線會合</div>
                     </div>
                   </div>
                   <div class="flex items-start gap-3">
                     <span class="w-14 shrink-0 font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md text-center">1/1–1/3</span>
                     <div>
-                      <div class="font-bold text-slate-800">妙高赤倉溫泉滑雪 3 全日（含 1/2 野雪）</div>
-                      <div class="text-slate-500 mt-0.5">入住 JUNIYA Myoko 4 晚；1/2 個人參加 Myoko Guiding Co. 入門野雪團</div>
+                      <div class="font-bold text-slate-800">妙高赤倉溫泉滑雪 3 全日（1/2 分流活動）</div>
+                      <div class="text-slate-500 mt-0.5">入住 JUNIYA Myoko 4 晚；1/2 奐揚參加 Myoko Guiding 野雪團，柏愷＆海倫上教練課</div>
                     </div>
                   </div>
                   <div class="flex items-start gap-3">
@@ -461,25 +445,25 @@
 
               <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 mobile-compact-pad">
                 <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-3">
-                  <i data-lucide="luggage" class="w-4 h-4 text-[#0F2942]"></i>
-                  個人行李與執行原則
+                  <i data-lucide="users" class="w-4 h-4 text-[#0F2942]"></i>
+                  三人共用交通與分工重點
                 </h3>
                 <ul class="space-y-2.5 text-xs text-slate-600">
                   <li class="flex items-start gap-2.5">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                    <span><strong class="text-slate-800">雪板袋全程隨身攜帶</strong>：個人衣物行李皆在板袋內，不寄送成田機場；12/31 上野走人工寄放、1/4 帶進 APA、1/6 退房寄放櫃台。</span>
+                    <i data-lucide="bus" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+                    <span><strong class="text-slate-800">往返桃園機場（日豪客運 1250）</strong>：新竹轉運站直達桃機 T1（車程 60–70 分）。去程 02:00 穩妥／04:00 偏趕；回程 22:30 或 01:00，需提前預約座位並確認雪板袋規範。</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="luggage" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                    <span><strong class="text-slate-800">奐揚雪板袋全程隨身（不寄放）</strong>：衣物皆在板袋內；12/31 抵上野後直接拖板袋去御茶之水買雪具，1/4 帶進 APA、1/6 退房寄放飯店櫃台。</span>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                    <span><strong class="text-slate-800">去程機場接送已搞定</strong>：12/31 凌晨由家人開車送至桃園機場 T1。</span>
+                    <span><strong class="text-slate-800">訂房＆交通分工</strong>：柏愷負責 JUNIYA Myoko 與 APA 飯店訂房＆接駁聯繫；奐揚負責新幹線 3 人訂票（已綁定各自 IC 卡直接刷進）與 1/1 暫訂晚餐。</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                    <span><strong class="text-slate-800">新幹線全數綁定 IC 卡</strong>：去回程 3 人直接刷手機／實體 IC 卡進站，不需排隊領紙本票。</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                    <span><strong class="text-slate-800">野雪裝備自備一般板</strong>：自備 Regular 雪板＋US 9.5 雪鞋（不租 Splitboard），僅現場租雪崩安全組 (¥7,800)。</span>
+                    <i data-lucide="snowflake" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+                    <span><strong class="text-slate-800">1/2 分流滑雪</strong>：奐揚單獨參加 Myoko Guiding 野雪團；柏愷＆海倫於赤倉溫泉（或赤倉觀光）上教練課，傍晚會合。</span>
                   </li>
                 </ul>
               </div>
@@ -490,14 +474,22 @@
           <section id="panel-itinerary" class="tab-panel hidden space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-base font-bold text-slate-900">7 天逐日詳細行程</h2>
-                <p class="text-xs text-slate-500">點擊日期切換單日重點，或一次展開全部天數</p>
+                <h2 class="text-base font-bold text-slate-900">7 天三人共用行程</h2>
+                <p class="text-xs text-slate-500">清楚標示「全體 3 人」與「分組行動（奐揚／柏愷＆海倫）」，可依成員篩選檢視</p>
               </div>
               <button id="btn-toggle-all-days" onclick="toggleAllDaysMode()"
                 class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm flex items-center gap-1.5">
                 <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-600"></i>
                 <span id="label-toggle-all-days">展開全部 7 天</span>
               </button>
+            </div>
+
+            <!-- MEMBER FILTER PILLS -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded-xl border border-slate-200/80 shadow-sm">
+              <span class="text-[11px] font-bold text-slate-400 px-1.5">檢視視角：</span>
+              <button onclick="setMemberFilter('all')" data-member="all" class="member-pill px-3 py-1 rounded-lg text-xs font-bold bg-[#0F2942] text-white transition-all">全部（3人共用）</button>
+              <button onclick="setMemberFilter('hy')" data-member="hy" class="member-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">只看奐揚</button>
+              <button onclick="setMemberFilter('kh')" data-member="kh" class="member-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">只看柏愷＆海倫</button>
             </div>
 
             <!-- DAY PILL SELECTOR -->
@@ -536,7 +528,7 @@
                       <span class="text-sky-700">座位 6C</span>
                     </div>
                     <div class="mt-1 text-slate-600">06:35 桃園 T1 → 10:35 成田 T2</div>
-                    <div class="mt-1 text-[11px] text-slate-500">託運：20kg ＋ 大型行李 (雪板袋)｜家人載去機場</div>
+                    <div class="mt-1 text-[11px] text-slate-500">託運：20kg ＋ 大型行李 (雪板袋)｜新竹轉運站搭日豪 1250 往桃機 T1</div>
                   </div>
                   <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
                     <div class="flex items-center justify-between font-bold text-slate-800">
@@ -601,6 +593,44 @@
                     <strong>長野 ⇄ 妙高高原（信濃鐵道北信濃線）：</strong>現場購票。12/31 16:13 到長野後轉乘 <strong>17:06 → 17:51</strong>（車程 45 分），抵站搭 JUNIYA 飯店接駁車。
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <!-- RI HAO BUS 1250 CARD (HSINCHU <-> TPE T1) -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 mobile-compact-pad">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="bus" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">日豪客運 1250（新竹轉運站 ⇄ 桃園機場 T1）</h3>
+                    <p class="text-xs text-slate-500">24 小時營運｜車程約 60–70 分｜四排座全票 NT$177 / 三排座 NT$219</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="copyText('02-2975-3868', '日豪客運預約電話')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-mono-code font-bold text-slate-700 flex items-center gap-1">
+                    02-2975-3868 <i data-lucide="copy" class="w-3 h-3 text-slate-400"></i>
+                  </button>
+                  <button onclick="copyText('@rihao', '日豪客運 LINE ID')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-mono-code font-bold text-emerald-800 border border-emerald-200 flex items-center gap-1">
+                    LINE: @rihao <i data-lucide="copy" class="w-3 h-3"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="adaptive-grid-2 text-xs">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                  <div class="font-bold text-slate-800">去程 12/31 (四) 新竹轉運站發車（IT200 06:35 起飛 / 05:50 關櫃）</div>
+                  <div class="text-slate-600">• <strong>02:00</strong>（約 03:00–03:10 抵 T1）：最穩妥，免擔心連假塞車或掛大型行李排隊</div>
+                  <div class="text-amber-800">• <strong>04:00</strong>（約 05:00–05:10 抵 T1）：距關櫃僅 40–50 分，較緊繃有風險</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                  <div class="font-bold text-slate-800">回程 01/06 (三) 桃園機場 T1 發車（IT203 21:50 抵達）</div>
+                  <div class="text-slate-600">• <strong>22:30</strong>：班機準點且通關領大型行李夠快可搭</div>
+                  <div class="text-amber-800">• <strong>01:00（1/7 凌晨）</strong>：22:30 後下一班間隔 2.5 小時</div>
+                </div>
+              </div>
+              <div class="mt-2.5 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-[11px] text-amber-900">
+                <strong>預約與雪板袋提醒：</strong>受理乘車日 3 日前（不含假日、工作日 09:00–18:00）預約保留座位。一般託運上限為 1 件（30kg / 150 立方公寸約 29 吋），預約時務必先向客服確認<strong>雪板袋是否可上行李艙與是否需加購半票</strong>。
               </div>
             </div>
 
@@ -711,11 +741,11 @@
                 <div class="p-5 sm:p-6 mobile-compact-pad flex flex-col justify-between">
                   <div>
                     <div class="flex flex-wrap items-center gap-2 mb-2">
-                      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#0F2942] text-white">2027/01/02 (六)</span>
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#0F2942] text-white">奐揚參加｜2027/01/02 (六)</span>
                       <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">已付清 ¥47,000 (#000089)</span>
                     </div>
                     <h2 class="text-lg sm:text-xl font-black text-slate-900">Myoko Guiding Co. 入門野雪團</h2>
-                    <p class="text-xs text-slate-500 mt-1">Open Group: Introduction（纜車接駁野雪＋短程 &lt;10 分鐘徒步｜個人參加｜3–6 人成團）</p>
+                    <p class="text-xs text-slate-500 mt-1">Open Group: Introduction（纜車接駁野雪＋短程 &lt;10 分鐘徒步｜3–6 人成團）</p><div class="mt-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"><strong>同日柏愷＆海倫行程：</strong>於赤倉溫泉（或赤倉觀光）滑雪場上教練課，傍晚三人於赤倉溫泉會合。</div>
 
                     <div class="mt-4 space-y-2 text-xs text-slate-700">
                       <div class="flex items-start gap-2">
@@ -906,62 +936,64 @@
     // ==========================================
     const ITINERARY_DATA = [
       {
-        day: 1, date: '12/31 (四)', shortTitle: '飛東京・御茶之水・赴妙高', badge: '移動＋採買', badgeColor: 'bg-sky-100 text-sky-800',
+        day: 1, date: '12/31 (四)', shortTitle: '新竹赴桃機・東京分組・抵妙高', badge: '移動＋分組', badgeColor: 'bg-sky-100 text-sky-800',
         events: [
-          { time: '凌晨', title: '家人接送至桃園機場 T1', desc: '虎航 IT200 託運 20kg + 大型行李（雪板袋含個人衣物，全程隨身攜帶）。' },
-          { time: '06:35 – 10:35', title: '台灣虎航 IT200（TPE T1 → NRT T2）', desc: '訂位代號 FC8IKK｜座位 6C。' },
-          { time: '約 11:30 – 12:15', title: '京成 Skyliner 刷臉進站 → 京成上野', desc: '成田 T2 B1F 走 Face Check in Go 閘門，免排櫃台；出站走人工窗口。' },
-          { time: '約 12:20 – 14:20', title: '御茶之水雪具街買 Snowboard Boots / Binding', desc: '時間管理警告：14:58 新幹線時間緊湊！建議雪板袋先寄放上野人工寄物櫃台，跳過坐下吃午餐，改買驛弁帶上新幹線吃，並預留 30 分鐘返回上野取行李進站。', highlight: true },
-          { time: '14:58 – 16:13', title: '北陸新幹線 Kagayaki 539（上野 → 長野）', desc: '代號 E49932｜2號車 8A/8B/8C｜已綁定 3 張 IC 卡直接刷卡進站。' },
-          { time: '17:06 – 17:51', title: '信濃鐵道北信濃線（長野 → 妙高高原）', desc: '長野站現場買票（車程 45 分）。抵站搭 JUNIYA Myoko 飯店接駁車（請提醒柏愷預約）。' }
+          { who: 'all', time: '02:00（穩妥）或 04:00（較趕）', title: '日豪客運 1250（新竹轉運站 → 桃園機場 T1）', desc: '車程約 60–70 分；IT200 05:50 關櫃，建議搭 02:00 最保險。務必提前 3 日預約座位並確認雪板袋託運規定。' },
+          { who: 'all', time: '06:35 – 10:35', title: '台灣虎航 IT200（桃園 T1 → 成田 T2）', desc: '奐揚訂位代號 FC8IKK（座位 6C，20kg + 大型雪板袋）；三人抵成田 T2 領行李入境。' },
+          { who: 'all', time: '約 11:30 – 12:15', title: '京成 Skyliner 刷臉進站 → 京成上野', desc: '成田 T2 B1F 走 Face Check in Go 閘門 3 人同進，閘門後領 3 張席次票；抵京成上野走人工窗口出站。' },
+          { who: 'hy', time: '約 12:20 – 14:20', title: '御茶之水雪具街買 Snowboard Boots / Binding', desc: '直接拖著雪板袋前往（不寄放行李）。時間較緊湊，建議跳過坐下吃午餐，改買驛弁帶上新幹線吃，預留返回 JR 上野站進站緩衝。', highlight: true },
+          { who: 'kh', time: '約 12:20 – 14:40', title: '上野周邊自由用餐＆逛街休息', desc: '不去雪具店，可於上野輕鬆吃午餐、逛街，14:45 前至 JR 上野站北陸新幹線閘口與奐揚會合。' },
+          { who: 'all', time: '14:58 – 16:13', title: '北陸新幹線 Kagayaki 539（上野 → 長野）', desc: '三人會合搭車｜代號 E49932｜2號車 8A/8B/8C｜已綁定 3 張 IC 卡直接刷卡進站。' },
+          { who: 'all', time: '17:06 – 17:51', title: '信濃鐵道北信濃線（長野 → 妙高高原）', desc: '長野站現場買票（車程 45 分）。抵站搭 JUNIYA Myoko 飯店接駁車（請柏愷事前告知飯店 17:51 到站）。' }
         ]
       },
       {
-        day: 2, date: '01/01 (五)', shortTitle: '赤倉首滑・行前簡報', badge: '滑雪 Day 1', badgeColor: 'bg-indigo-100 text-indigo-800',
+        day: 2, date: '01/01 (五)', shortTitle: '赤倉首滑・行前簡報・晚餐', badge: '滑雪 Day 1', badgeColor: 'bg-indigo-100 text-indigo-800',
         events: [
-          { time: '白天', title: '赤倉溫泉滑雪場首日暖身滑雪', desc: '熟悉雪況與新雪鞋／固定器設定。' },
-          { time: '下午 / 傍晚', title: 'Myoko Guiding Co. 行前簡報（WhatsApp）', desc: '與 Nick Crowe 通話確認隔日野雪集合時間、雪況與裝備領取（電話 +886-934470670）。', highlight: true },
-          { time: '18:00', title: 'GRILL & BAR MARK 晚餐（暫訂）', desc: '3 人禁菸席｜代號 PL7974297667726da｜若決定不去，務必於 12/29 23:00 前免費取消。' }
+          { who: 'all', time: '白天', title: '赤倉溫泉滑雪場首日暖身滑雪', desc: '三人一同熟悉雪況、暖身開滑（奐揚測試新雪鞋／固定器設定）。' },
+          { who: 'hy', time: '下午 / 傍晚', title: 'Myoko Guiding Co. 行前簡報（WhatsApp）', desc: '與 Nick Crowe 通話確認隔日野雪集合時間、雪況與裝備領取（+886-934470670）。', highlight: true },
+          { who: 'all', time: '18:00', title: 'GRILL & BAR MARK 晚餐（暫訂）', desc: '3 人禁菸席｜代號 PL7974297667726da｜三人若決定不去，務必於 12/29 23:00 前免費取消。' }
         ]
       },
       {
-        day: 3, date: '01/02 (六)', shortTitle: 'Myoko Guiding 野雪團', badge: '野雪體驗', badgeColor: 'bg-emerald-100 text-emerald-800',
+        day: 3, date: '01/02 (六)', shortTitle: '分流滑雪日：野雪團 × 教練課', badge: '分流滑雪', badgeColor: 'bg-emerald-100 text-emerald-800',
         events: [
-          { time: '早晨', title: 'JUNIYA Myoko 門口專車接送', desc: '個人參加 Myoko Guiding Co. Open Group: Introduction（已付 ¥47,000）。' },
-          { time: '全日', title: '妙高纜車接駁入門野雪（短程 <10 分鐘徒步）', desc: '自備一般單板＋US 9.5 雪鞋，現場加租雪崩安全組 (¥7,800)。必帶安全帽、旅平險、纜車票現金、水壺與行動糧。', highlight: true },
-          { time: '滑後', title: 'Obake Bar 首杯滑雪後飲品＆送回飯店', desc: '行程包含首杯飲品，結束後專車送回 JUNIYA Myoko。' }
+          { who: 'hy', time: '全日', title: 'Myoko Guiding Co. 入門野雪團（Open Group）', desc: 'JUNIYA 門口專車接送（已付 ¥47,000）。自備一般單板＋US 9.5 雪鞋，現場加租雪崩安全組 ¥7,800；含 Obake Bar 首杯飲品。必帶安全帽、旅平險、纜車票現金、水壺與行動糧。', highlight: true },
+          { who: 'kh', time: '全日', title: '赤倉溫泉（或赤倉觀光）滑雪場教練課', desc: '柏愷與海倫於赤倉溫泉或赤倉觀光雪場參加滑雪教練課程，精進滑行技巧。', highlight: true },
+          { who: 'all', time: '傍晚', title: '三人於赤倉溫泉會合晚餐＆泡湯', desc: '各自結束野雪團與教練課後回 JUNIYA Myoko 會合，共享晚餐與溫泉放鬆。' }
         ]
       },
       {
-        day: 4, date: '01/03 (日)', shortTitle: '赤倉溫泉全日滑雪', badge: '滑雪 Day 3', badgeColor: 'bg-indigo-100 text-indigo-800',
+        day: 4, date: '01/03 (日)', shortTitle: '赤倉溫泉全日共同滑雪', badge: '滑雪 Day 3', badgeColor: 'bg-indigo-100 text-indigo-800',
         events: [
-          { time: '全日', title: '赤倉溫泉最後完整滑雪日', desc: '盡情享受妙高粉雪與溫泉街美食。' },
-          { time: '晚間', title: '整理雪板袋與確認隔日退房接駁', desc: '將衣物與雪具收妥至雪板袋，與柏愷確認 1/4 早上 JUNIYA 送站至妙高高原站的時間。' }
+          { who: 'all', time: '全日', title: '赤倉溫泉最後完整滑雪日', desc: '三人一起驗收教練課與野雪成果，享受妙高粉雪與溫泉街美食。' },
+          { who: 'all', time: '晚間', title: '整理行李與確認隔日退房接駁', desc: '收妥雪具與衣物，由柏愷確認 1/4 早上 JUNIYA 送站至妙高高原站的時間。' }
         ]
       },
       {
         day: 5, date: '01/04 (一)', shortTitle: '妙高返回東京上野', badge: '移動日', badgeColor: 'bg-sky-100 text-sky-800',
         events: [
-          { time: '上午', title: 'JUNIYA 退房 → 飯店接駁至妙高高原站', desc: '現場購買信濃鐵道車票返回長野站（預留轉乘緩衝）。' },
-          { time: '12:29 – 14:06', title: '北陸新幹線 Asama 616（長野 → 上野）', desc: '代號 E89375｜10號車 19A/19B/19C｜直接刷已綁定之 IC 卡進站。' },
-          { time: '15:00 後', title: '入住 APA 飯店〈京成上野站前〉', desc: '柏愷已訂（2 晚）｜雪板袋直接帶入飯店｜距 JR 上野不忍口 3 分鐘、京成上野 1 分鐘。' }
+          { who: 'all', time: '上午', title: 'JUNIYA 退房 → 飯店接駁至妙高高原站', desc: '現場購買信濃鐵道車票返回長野站（預留轉乘緩衝）。' },
+          { who: 'all', time: '12:29 – 14:06', title: '北陸新幹線 Asama 616（長野 → 上野）', desc: '代號 E89375｜10號車 19A/19B/19C｜三人直接刷已綁定之 IC 卡進站。' },
+          { who: 'all', time: '15:00 後', title: '入住 APA 飯店〈京成上野站前〉', desc: '柏愷已訂（2 晚）｜奐揚雪板袋直接帶入飯店｜距 JR 上野不忍口 3 分鐘、京成上野 1 分鐘。' }
         ]
       },
       {
         day: 6, date: '01/05 (二)', shortTitle: '鎌倉江之電海景一日遊', badge: '東京近郊', badgeColor: 'bg-amber-100 text-amber-800',
         kamakuraFeature: true,
         events: [
-          { time: '上午', title: 'JR 上野 → 鎌倉（約 60–65 分鐘）', desc: '搭乘 JR 上野東京線或湘南新宿線至大船／鎌倉；逛小町通與鶴岡八幡宮。' },
-          { time: '中午 – 下午', title: '江之電海岸巡禮（長谷 → 鎌倉高校前 → 江之島）', desc: '長谷站看高德院大佛與長谷寺 → 鎌倉高校前平交道海景 → 登江之島看夕陽與富士山遠景。' },
-          { time: '傍晚', title: '湘南單軌電車（湘南江之島 → 大船，約 14 分）', desc: '體驗懸掛式單軌電車回大船站，轉乘 JR 返回上野休息。' }
+          { who: 'all', time: '上午', title: 'JR 上野 → 鎌倉（約 60–65 分鐘）', desc: '搭乘 JR 上野東京線或湘南新宿線至大船／鎌倉；三人逛小町通與鶴岡八幡宮。' },
+          { who: 'all', time: '中午 – 下午', title: '江之電海岸巡禮（長谷 → 鎌倉高校前 → 江之島）', desc: '長谷站看高德院大佛與長谷寺 → 鎌倉高校前平交道海景 → 登江之島看夕陽與富士山遠景。' },
+          { who: 'all', time: '傍晚', title: '湘南單軌電車（湘南江之島 → 大船，約 14 分）', desc: '體驗懸掛式單軌電車回大船站，轉乘 JR 返回上野休息。' }
         ]
       },
       {
-        day: 7, date: '01/06 (三)', shortTitle: '上野採買・Skyliner 返台', badge: '返程', badgeColor: 'bg-rose-100 text-rose-800',
+        day: 7, date: '01/06 (三)', shortTitle: '上野採買・返台・日豪回新竹', badge: '返程', badgeColor: 'bg-rose-100 text-rose-800',
         events: [
-          { time: '10:00 前', title: 'APA 飯店退房、雪板袋寄放櫃台', desc: '退房後輕裝於上野阿美橫丁、多慶屋最後採買。' },
-          { time: '最晚 15:00', title: '領行李步行 1 分鐘至京成上野搭 Skyliner', desc: '走 Face Check in Go 刷臉進站 → 領指定席票 → 抵成田 T2 走人工窗口出站，搭電梯至 3F 出境大廳。', highlight: true },
-          { time: '18:25 – 21:50', title: '台灣虎航 IT203（NRT T2 → TPE T1）', desc: '座位 7C｜託運 25kg + 大型雪板袋｜開櫃為起飛前 2.5 小時，17:40 準時關櫃。' }
+          { who: 'all', time: '10:00 前', title: 'APA 飯店退房、行李與雪板袋寄放櫃台', desc: '退房後輕裝於上野阿美橫丁、多慶屋最後採買。' },
+          { who: 'all', time: '最晚 15:00', title: '領行李步行 1 分鐘至京成上野搭 Skyliner', desc: '走 Face Check in Go 刷臉進站 → 領 3 張指定席票 → 抵成田 T2 走人工窗口出站，搭電梯至 3F 出境大廳。', highlight: true },
+          { who: 'all', time: '18:25 – 21:50', title: '台灣虎航 IT203（成田 T2 → 桃園 T1）', desc: '奐揚座位 7C（25kg + 大型雪板袋）｜起飛前 2.5 小時開櫃，17:40 準時關櫃。' },
+          { who: 'all', time: '22:30 或 01:00 (1/7)', title: '日豪客運 1250（桃園機場 T1 → 新竹轉運站）', desc: '視下機通關與領雪板袋速度搭 22:30；若超過則下一班為隔日凌晨 01:00。' }
         ]
       }
     ];
@@ -983,30 +1015,31 @@
 
     const DEFAULT_CHECKLIST = [
       // Completed bookings
-      { id: 'c1', cat: '已完成預訂', text: '台灣虎航來回機票 FC8IKK（含去 20kg/回 25kg + 大型雪板袋）', done: true },
-      { id: 'c2', cat: '已完成預訂', text: '北陸新幹線來回 E49932 / E89375 並完成 3 張 IC 卡綁定', done: true },
-      { id: 'c3', cat: '已完成預訂', text: 'JUNIYA Myoko 住宿 4 晚（柏愷已訂）', done: true },
-      { id: 'c4', cat: '已完成預訂', text: 'APA 飯店〈京成上野站前〉2 晚（柏愷已訂）', done: true },
-      { id: 'c5', cat: '已完成預訂', text: 'Myoko Guiding Co. 1/2 野雪訂金 ¥47,000 付清', done: true },
-      { id: 'c6', cat: '已完成預訂', text: '12/31 桃園機場去程交通（家人接送）', done: true },
-      { id: 'c7', cat: '已完成預訂', text: '12/17 補寄 Nick 裝備確認信（自備板＋租雪崩組）', done: true },
+      { id: 'c1', cat: '已完成預訂', text: '[奐揚] 台灣虎航來回機票 FC8IKK（去 20kg/回 25kg + 大型雪板袋）', done: true },
+      { id: 'c2', cat: '已完成預訂', text: '[全體] 北陸新幹線來回 E49932 / E89375 並完成 3 張 IC 卡綁定', done: true },
+      { id: 'c3', cat: '已完成預訂', text: '[柏愷] JUNIYA Myoko 住宿 4 晚已訂', done: true },
+      { id: 'c4', cat: '已完成預訂', text: '[柏愷] APA 飯店〈京成上野站前〉2 晚已訂', done: true },
+      { id: 'c5', cat: '已完成預訂', text: '[奐揚] Myoko Guiding Co. 1/2 野雪訂金 ¥47,000 付清', done: true },
+      { id: 'c6', cat: '已完成預訂', text: '[奐揚] 12/17 補寄 Nick 裝備確認信（自備板＋租雪崩組）', done: true },
       // High priority pre-trip
-      { id: 'p1', cat: '出發前必辦（高優先）', text: '線上購買 Skyliner 去回單程票並註冊 Face Check in Go', done: false },
-      { id: 'p2', cat: '出發前必辦（高優先）', text: '12/29 23:00 前決定是否取消 GRILL & BAR MARK 暫訂', done: false },
-      { id: 'p3', cat: '出發前必辦（高優先）', text: '提醒柏愷通知 JUNIYA 12/31 17:51 接駁與 1/4 早上送站', done: false },
-      { id: 'p4', cat: '出發前必辦（高優先）', text: '向柏愷確認 JUNIYA 入住／退房時間、大門密碼與烘乾室', done: false },
-      { id: 'p5', cat: '出發前必辦（高優先）', text: '追蹤 Nick 回覆：雪崩組 ¥7,800、雪鞋/雪杖與免責書', done: false },
-      { id: 'p6', cat: '出發前必辦（高優先）', text: '投保含滑雪／野雪海外救援之旅遊平安險（野雪強制）', done: false },
-      { id: 'p7', cat: '出發前必辦（高優先）', text: '完成 Visit Japan Web 登錄與日本上網 eSIM / 漫遊', done: false },
+      { id: 'p0', cat: '出發前必辦（高優先）', text: '[全體] 預約日豪客運 1250 往返座位（02-2975-3868 / @rihao）並確認雪板袋規範', done: false },
+      { id: 'p1', cat: '出發前必辦（高優先）', text: '[全體] 線上購買 Skyliner 去回單程票並註冊 Face Check in Go', done: false },
+      { id: 'p2', cat: '出發前必辦（高優先）', text: '[全體] 12/29 23:00 前決定是否取消 1/1 GRILL & BAR MARK 暫訂', done: false },
+      { id: 'p3', cat: '出發前必辦（高優先）', text: '[柏愷] 通知 JUNIYA 12/31 17:51 妙高高原站接駁與 1/4 早上送站', done: false },
+      { id: 'p4', cat: '出發前必辦（高優先）', text: '[柏愷] 確認 JUNIYA 入住／退房時間、大門密碼與烘乾室並分享給大家', done: false },
+      { id: 'p4b', cat: '出發前必辦（高優先）', text: '[柏愷＆海倫] 確認 1/2 教練課雪場（赤倉溫泉／赤倉觀光）與集合時間', done: false },
+      { id: 'p5', cat: '出發前必辦（高優先）', text: '[奐揚] 追蹤 Nick 回覆：雪崩組 ¥7,800、雪鞋/雪杖與免責書', done: false },
+      { id: 'p6', cat: '出發前必辦（高優先）', text: '[全體] 投保含滑雪／海外救援之旅遊平安險（奐揚野雪強制必備）', done: false },
+      { id: 'p7', cat: '出發前必辦（高優先）', text: '[全體] 完成 Visit Japan Web 登錄與日本上網 eSIM / 漫遊', done: false },
       // Gear
-      { id: 'g1', cat: '滑雪與野雪裝備', text: '自備 Regular 雪板、US 9.5 雪鞋（或 12/31 御茶之水購入）', done: false },
-      { id: 'g2', cat: '滑雪與野雪裝備', text: '安全帽（Myoko Guiding Co. 強制規定）', done: false },
-      { id: 'g3', cat: '滑雪與野雪裝備', text: '雪鏡、面罩、手套、護具、備用保暖層與毛帽', done: false },
-      { id: 'g4', cat: '滑雪與野雪裝備', text: '野雪日用水壺、行動糧、備用固定器螺絲零件', done: false },
-      { id: 'g5', cat: '滑雪與野雪裝備', text: '準備足夠日幣現金（纜車票、信濃鐵道車票、雪崩組租金）', done: false },
+      { id: 'g1', cat: '滑雪與野雪裝備', text: '[奐揚] 自備 Regular 雪板、US 9.5 雪鞋（或 12/31 御茶之水直接拖板袋購入）', done: false },
+      { id: 'g2', cat: '滑雪與野雪裝備', text: '[全體] 安全帽（野雪強制，一般滑雪亦建議配戴）', done: false },
+      { id: 'g3', cat: '滑雪與野雪裝備', text: '[全體] 雪鏡、面罩、手套、護具、保暖中層與毛帽', done: false },
+      { id: 'g4', cat: '滑雪與野雪裝備', text: '[奐揚] 野雪日用水壺、行動糧、備用固定器螺絲零件', done: false },
+      { id: 'g5', cat: '滑雪與野雪裝備', text: '[全體] 準備足夠日幣現金（纜車票、信濃鐵道車票、雪崩組租金）', done: false },
       // Docs & Carry-on
-      { id: 'd1', cat: '文件與隨身物品', text: '護照與 3 張已綁定新幹線之 Suica / PASMO IC 卡', done: false },
-      { id: 'd2', cat: '文件與隨身物品', text: '行動電源（限 2 顆 <100Wh，放隨身包不可托運／不放頭頂櫃）', done: false }
+      { id: 'd1', cat: '文件與隨身物品', text: '[全體] 護照與各自已綁定新幹線之 Suica / PASMO IC 卡', done: false },
+      { id: 'd2', cat: '文件與隨身物品', text: '[全體] 行動電源（限 2 顆 <100Wh，放隨身包不可托運／不放頭頂櫃）', done: false }
     ];
 
     // ==========================================
@@ -1016,6 +1049,7 @@
     let currentLayout = 'desktop';
     let selectedDay = 1;
     let showAllDays = false;
+    let memberFilter = 'all';
     let skylinerDir = 'out';
     let snowChartMode = 'forecast';
     let snowChartInstance = null;
@@ -1024,7 +1058,7 @@
 
     function loadChecklist() {
       try {
-        const raw = localStorage.getItem('myoko_trip_2026_checklist_v1');
+        const raw = localStorage.getItem('myoko_trip_2026_checklist_v2');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -1035,32 +1069,42 @@
 
     function saveChecklist() {
       try {
-        localStorage.setItem('myoko_trip_2026_checklist_v1', JSON.stringify(checklistItems));
+        localStorage.setItem('myoko_trip_2026_checklist_v2', JSON.stringify(checklistItems));
       } catch (e) {}
     }
 
     // ==========================================
     // LAYOUT MODE SWITCHER (WEB vs MOBILE)
     // ==========================================
-    function setLayoutMode(mode) {
+    function setLayoutMode(mode, silent) {
       currentLayout = mode;
       document.body.setAttribute('data-layout', mode);
       const btnDesk = document.getElementById('btn-layout-desktop');
       const btnMob = document.getElementById('btn-layout-mobile');
+      const vp = document.getElementById('app-viewport');
+      const isPhoneDevice = Math.min(window.screen.width, window.screen.height) < 768;
 
       if (mode === 'desktop') {
         btnDesk.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-[#0F2942] shadow-sm';
         btnMob.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white';
+        if (vp && isPhoneDevice) {
+          vp.setAttribute('content', 'width=1080');
+        }
       } else {
         btnMob.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-[#0F2942] shadow-sm';
         btnDesk.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white';
+        if (vp) {
+          vp.setAttribute('content', 'width=device-width, initial-scale=1.0');
+        }
       }
 
       // Re-fit Chart.js cleanly if visible
       if (snowChartInstance && currentTab === 'snow') {
-        setTimeout(() => { snowChartInstance.resize(); }, 80);
+        setTimeout(() => { snowChartInstance.resize(); }, 100);
       }
-      showToast(mode === 'mobile' ? '已切換為手機版排版' : '已切換為網頁版排版');
+      if (!silent) {
+        showToast(mode === 'mobile' ? '已切換為手機版排版（單欄＋底部導覽）' : '已切換為網頁版排版（寬螢幕多欄）');
+      }
     }
 
     // ==========================================
@@ -1156,11 +1200,33 @@
       renderItineraryCards();
     }
 
+    function setMemberFilter(who) {
+      memberFilter = who;
+      document.querySelectorAll('.member-pill').forEach(btn => {
+        const active = btn.getAttribute('data-member') === who;
+        btn.className = active
+          ? 'member-pill px-3 py-1 rounded-lg text-xs font-bold bg-[#0F2942] text-white transition-all'
+          : 'member-pill px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all';
+      });
+      renderItineraryCards();
+    }
+
+    function getWhoBadge(who) {
+      if (who === 'hy') return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">分組：奐揚</span>';
+      if (who === 'kh') return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 text-violet-800">分組：柏愷＆海倫</span>';
+      return '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200/80 text-slate-700">全體 3 人</span>';
+    }
+
     function renderItineraryCards() {
       const container = document.getElementById('itinerary-container');
       const list = showAllDays ? ITINERARY_DATA : ITINERARY_DATA.filter(d => d.day === selectedDay);
 
-      container.innerHTML = list.map(d => `
+      container.innerHTML = list.map(d => {
+        const visibleEvents = d.events.filter(ev => {
+          if (memberFilter === 'all') return true;
+          return ev.who === 'all' || ev.who === memberFilter;
+        });
+        return `
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
           <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
             <div class="flex items-center gap-2.5">
@@ -1189,12 +1255,15 @@
 
           <div class="p-5 mobile-compact-pad">
             <div class="relative pl-5 border-l-2 border-slate-200 space-y-4">
-              ${d.events.map(ev => `
+              ${visibleEvents.map(ev => `
                 <div class="relative">
-                  <span class="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2 border-white ${ev.highlight ? 'bg-amber-500 ring-4 ring-amber-100' : 'bg-sky-500'}"></span>
-                  <div class="rounded-xl p-3 ${ev.highlight ? 'bg-amber-50/80 border border-amber-200' : 'bg-slate-50/70 border border-slate-100'}">
-                    <div class="text-[11px] font-mono-code font-bold ${ev.highlight ? 'text-amber-800' : 'text-sky-700'}">${ev.time}</div>
-                    <div class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">${ev.title}</div>
+                  <span class="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2 border-white ${ev.who === 'hy' ? 'bg-emerald-500 ring-4 ring-emerald-100' : ev.who === 'kh' ? 'bg-violet-500 ring-4 ring-violet-100' : ev.highlight ? 'bg-amber-500 ring-4 ring-amber-100' : 'bg-sky-500'}"></span>
+                  <div class="rounded-xl p-3 ${ev.who === 'hy' ? 'bg-emerald-50/70 border border-emerald-200' : ev.who === 'kh' ? 'bg-violet-50/70 border border-violet-200' : ev.highlight ? 'bg-amber-50/80 border border-amber-200' : 'bg-slate-50/70 border border-slate-100'}">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                      <div class="text-[11px] font-mono-code font-bold ${ev.who === 'hy' ? 'text-emerald-800' : ev.who === 'kh' ? 'text-violet-800' : ev.highlight ? 'text-amber-800' : 'text-sky-700'}">${ev.time}</div>
+                      ${getWhoBadge(ev.who)}
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-slate-900 mt-1">${ev.title}</div>
                     <p class="text-xs text-slate-600 mt-1 leading-relaxed">${ev.desc}</p>
                   </div>
                 </div>
@@ -1202,7 +1271,8 @@
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       lucide.createIcons();
     }
@@ -1494,6 +1564,8 @@
       renderItineraryCards();
       renderSkylinerSteps();
       renderChecklist();
+      const initialMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
+      setLayoutMode(initialMode, true);
       switchTab('overview');
       lucide.createIcons();
     });
