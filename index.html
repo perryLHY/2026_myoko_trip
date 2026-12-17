@@ -793,47 +793,57 @@
               </div>
             </div>
 
-            <!-- SNOW CONDITIONS & INTERACTIVE CHART -->
+            <!-- SNOW CONDITIONS & INTERACTIVE LIVE CHART -->
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 mobile-compact-pad">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div>
-                  <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <i data-lucide="cloud-snow" class="w-4 h-4 text-sky-600"></i>
-                    妙高／赤倉溫泉雪況與降雪預報（截至 2026/12/16）
-                  </h3>
-                  <p class="text-xs text-slate-500 mt-0.5">赤倉溫泉滑雪場原定 12/12 延後，官網預計 <strong>12/19 (六)</strong> 視雪況試營運</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                      <i data-lucide="cloud-snow" class="w-4 h-4 text-sky-600"></i>
+                      妙高／赤倉溫泉即時雪況與 7 天預報
+                    </h3>
+                    <span id="snow-live-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                      <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>載入即時氣象中...
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">赤倉溫泉滑雪場（海拔約 1,000m）｜預計 <strong>12/19 (六)</strong> 視雪況試營運</p>
                 </div>
-                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                  <button id="btn-chart-forecast" onclick="setSnowChartMode('forecast')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow-sm">
-                    12/17–12/21 預報
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="fetchLiveSnow(true)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1 transition-colors" title="重新抓取最新氣象">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>更新
                   </button>
-                  <button id="btn-chart-history" onclick="setSnowChartMode('history')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">
-                    近三年雪季對照
-                  </button>
+                  <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                    <button id="btn-chart-forecast" onclick="setSnowChartMode('forecast')" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#0F2942] text-white shadow-sm">
+                      即時 7 天預報
+                    </button>
+                    <button id="btn-chart-history" onclick="setSnowChartMode('history')" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">
+                      近三年對照
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <!-- KEY METRICS ROW -->
+              <!-- KEY METRICS ROW (LIVE UPDATED) -->
               <div class="adaptive-grid-4 mb-4">
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-[11px] text-slate-500">12/16 山腳氣溫</div>
-                  <div class="text-lg font-black text-slate-900 mt-0.5">-1°C</div>
-                  <div class="text-[10px] text-slate-500">當日新雪 0 cm</div>
+                  <div id="snow-m1-label" class="text-[11px] text-slate-500">即時氣溫（約 1000m）</div>
+                  <div id="snow-m1-val" class="text-lg font-black text-slate-900 mt-0.5">-1°C</div>
+                  <div id="snow-m1-sub" class="text-[10px] text-slate-500">備援：12/16 山腳實測</div>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-[11px] text-slate-500">12 月實測累積</div>
-                  <div class="text-lg font-black text-sky-700 mt-0.5">3 cm</div>
-                  <div class="text-[10px] text-slate-500">本季累積 58cm (11月已融)</div>
+                  <div id="snow-m2-label" class="text-[11px] text-slate-500">預估積雪深度</div>
+                  <div id="snow-m2-val" class="text-lg font-black text-sky-700 mt-0.5">3 cm</div>
+                  <div id="snow-m2-sub" class="text-[10px] text-slate-500">12月實測（本季累積 58cm）</div>
                 </div>
                 <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100">
-                  <div class="text-[11px] text-sky-800">未來 7 天中段預報</div>
-                  <div class="text-lg font-black text-sky-700 mt-0.5">23–36 cm</div>
-                  <div class="text-[10px] text-sky-700">12/20 單日峰值 ~13 cm</div>
+                  <div id="snow-m3-label" class="text-[11px] text-sky-800">未來 7 天預報總降雪</div>
+                  <div id="snow-m3-val" class="text-lg font-black text-sky-700 mt-0.5">23–36 cm</div>
+                  <div id="snow-m3-sub" class="text-[10px] text-sky-700">自動抓取 Open-Meteo</div>
                 </div>
                 <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
-                  <div class="text-[11px] text-indigo-800">未來 14 天山頂預報</div>
-                  <div class="text-lg font-black text-indigo-700 mt-0.5">~56 cm</div>
-                  <div class="text-[10px] text-indigo-700">J2Ski 長期預測</div>
+                  <div id="snow-m4-label" class="text-[11px] text-indigo-800">7 天單日最大降雪</div>
+                  <div id="snow-m4-val" class="text-lg font-black text-indigo-700 mt-0.5">~13 cm</div>
+                  <div id="snow-m4-sub" class="text-[10px] text-indigo-700">備援峰值：12/20</div>
                 </div>
               </div>
 
@@ -842,8 +852,25 @@
                 <canvas id="snow-chart"></canvas>
               </div>
               <p id="snow-chart-caption" class="text-[11px] text-slate-500 mt-2.5">
-                資料來源：SnowJapan Myoko Now、Snow-Forecast、J2Ski（截至 2026/12/16）。12/19–12/21 預期迎來開季前首波顯著降雪。
+                即時氣象由 Open-Meteo 自動更新（赤倉溫泉座標 36.89°N, 138.18°E，海拔 1,000m）；離線時自動顯示 2026/12/16 備援數據。
               </p>
+
+              <!-- OFFICIAL SNOW REPORT QUICK LINKS -->
+              <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold text-slate-500">官方實測快連：</span>
+                <a href="https://akakura-ski.com/" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-[11px] font-semibold text-slate-700 hover:text-sky-800 flex items-center gap-1 transition-colors">
+                  赤倉溫泉滑雪場官網 <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+                <a href="https://www.snowjapan.com/daily-snow-and-weather-reports/myoko-now-latest-report" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-[11px] font-semibold text-slate-700 hover:text-sky-800 flex items-center gap-1 transition-colors">
+                  SnowJapan Myoko Now <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+                <a href="https://www.j2ski.com/snow_forecast/Japan/Myoko_Akakura_Shinakakura_snow.html" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-[11px] font-semibold text-slate-700 hover:text-sky-800 flex items-center gap-1 transition-colors">
+                  J2Ski 妙高預報 <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
             </div>
           </section>
 
@@ -1348,6 +1375,86 @@
       renderSnowChart();
     }
 
+    let liveSnowData = null;
+
+    function formatShortDate(isoStr) {
+      const parts = isoStr.split('-');
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const wk = ['日', '一', '二', '三', '四', '五', '六'][d.getDay()];
+      return `${Number(parts[1])}/${Number(parts[2])} (${wk})`;
+    }
+
+    async function fetchLiveSnow(manualTrigger) {
+      const badge = document.getElementById('snow-live-badge');
+      if (badge) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>更新即時氣象中...';
+      }
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=36.8906&longitude=138.1753&elevation=1000&current=temperature_2m,snowfall,snow_depth&daily=snowfall_sum,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo&forecast_days=7';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || !data.daily || !data.daily.time) throw new Error('Invalid payload');
+
+        const times = data.daily.time;
+        const snows = data.daily.snowfall_sum.map(v => Math.round((Number(v) || 0) * 10) / 10);
+        const tMax = data.daily.temperature_2m_max;
+        const tMin = data.daily.temperature_2m_min;
+        const curTemp = data.current ? Math.round(data.current.temperature_2m * 10) / 10 : null;
+        const curDepthCm = (data.current && typeof data.current.snow_depth === 'number')
+          ? Math.round(data.current.snow_depth * 100) : null;
+
+        const total7d = Math.round(snows.reduce((a, b) => a + b, 0) * 10) / 10;
+        let peakVal = 0, peakIdx = 0;
+        snows.forEach((v, i) => { if (v > peakVal) { peakVal = v; peakIdx = i; } });
+
+        const now = new Date();
+        const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+        liveSnowData = {
+          labels: times.map(formatShortDate),
+          snows,
+          tMax,
+          tMin,
+          curTemp,
+          curDepthCm,
+          total7d,
+          peakVal,
+          peakLabel: formatShortDate(times[peakIdx]),
+          updatedAt: hhmm
+        };
+
+        // Update 4 metric cards
+        if (curTemp !== null) {
+          document.getElementById('snow-m1-val').textContent = `${curTemp}°C`;
+          document.getElementById('snow-m1-sub').textContent = `今日 ${Math.round(tMin[0])}° ~ ${Math.round(tMax[0])}°C`;
+        }
+        if (curDepthCm !== null) {
+          document.getElementById('snow-m2-val').textContent = `${curDepthCm} cm`;
+          document.getElementById('snow-m2-sub').textContent = 'Open-Meteo 即時模型估算';
+        }
+        document.getElementById('snow-m3-val').textContent = `${total7d} cm`;
+        document.getElementById('snow-m3-sub').textContent = `${liveSnowData.labels[0]} – ${liveSnowData.labels[liveSnowData.labels.length - 1]}`;
+        document.getElementById('snow-m4-val').textContent = `${peakVal} cm`;
+        document.getElementById('snow-m4-sub').textContent = peakVal > 0 ? `預報峰值：${liveSnowData.peakLabel}` : '未來 7 天暫無顯著降雪';
+
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>即時資料已更新 (${hhmm})`;
+        }
+
+        if (currentTab === 'snow') renderSnowChart();
+        if (manualTrigger) showToast('已更新赤倉溫泉最新雪況');
+      } catch (e) {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>離線備援 (12/16 紀錄)';
+        }
+        if (manualTrigger) showToast('目前無法連線氣象 API，顯示 12/16 備援資料');
+      }
+    }
+
     function renderSnowChart() {
       const ctx = document.getElementById('snow-chart');
       if (!ctx) return;
@@ -1357,32 +1464,70 @@
 
       const caption = document.getElementById('snow-chart-caption');
       if (snowChartMode === 'forecast') {
-        caption.textContent = '資料來源：J2Ski & Snow-Forecast（截至 2026/12/16）。12/19 赤倉溫泉預計試營運，12/20 預期迎來單日最高約 13 cm 降雪。';
-        snowChartInstance = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels: ['12/17 (四)', '12/18 (五)', '12/19 (六) 預計試營運', '12/20 (日) 預報峰值', '12/21 (一)'],
-            datasets: [{
-              label: '預報最高降雪量 (cm)',
-              data: [2, 0, 9, 13, 7],
-              backgroundColor: ['#94A3B8', '#CBD5E1', '#38BDF8', '#0284C7', '#38BDF8'],
-              borderRadius: 8,
-              maxBarThickness: 44
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { callbacks: { label: c => ` 預報上限：${c.parsed.y} cm` } }
+        if (liveSnowData) {
+          caption.textContent = `即時資料來源：Open-Meteo（赤倉溫泉 1,000m，更新於 ${liveSnowData.updatedAt}）。實際纜車與雪道開放情形請點擊下方赤倉溫泉官網確認。`;
+          const maxVal = Math.max(...liveSnowData.snows, 1);
+          const colors = liveSnowData.snows.map(v => v >= maxVal * 0.75 && v > 0 ? '#0284C7' : v > 0 ? '#38BDF8' : '#CBD5E1');
+          snowChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: liveSnowData.labels,
+              datasets: [{
+                label: '預報降雪量 (cm)',
+                data: liveSnowData.snows,
+                backgroundColor: colors,
+                borderRadius: 8,
+                maxBarThickness: 40
+              }]
             },
-            scales: {
-              y: { beginAtZero: true, title: { display: true, text: '降雪量 (cm)', font: { size: 11 } }, grid: { color: '#F1F5F9' } },
-              x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: c => {
+                      const idx = c.dataIndex;
+                      return ` 降雪：${c.parsed.y} cm（${Math.round(liveSnowData.tMin[idx])}° ~ ${Math.round(liveSnowData.tMax[idx])}°C）`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: { beginAtZero: true, title: { display: true, text: '預報降雪 (cm)', font: { size: 11 } }, grid: { color: '#F1F5F9' } },
+                x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+              }
             }
-          }
-        });
+          });
+        } else {
+          caption.textContent = '備援資料來源：J2Ski & Snow-Forecast（截至 2026/12/16）。於瀏覽器連線開啟時會自動切換為 Open-Meteo 即時 7 天預報。';
+          snowChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['12/17 (四)', '12/18 (五)', '12/19 (六) 預計試營運', '12/20 (日) 預報峰值', '12/21 (一)'],
+              datasets: [{
+                label: '預報最高降雪量 (cm)',
+                data: [2, 0, 9, 13, 7],
+                backgroundColor: ['#94A3B8', '#CBD5E1', '#38BDF8', '#0284C7', '#38BDF8'],
+                borderRadius: 8,
+                maxBarThickness: 44
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: c => ` 預報上限：${c.parsed.y} cm` } }
+              },
+              scales: {
+                y: { beginAtZero: true, title: { display: true, text: '降雪量 (cm)', font: { size: 11 } }, grid: { color: '#F1F5F9' } },
+                x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+              }
+            }
+          });
+        }
       } else {
         caption.textContent = '資料來源：SnowJapan Myoko Now 歷史統計。往年妙高整季降雪量破千公分（2025–26 12月 184cm、1月 646cm），2026–27 截至 12/16 累積 58cm。';
         snowChartInstance = new Chart(ctx, {
@@ -1592,6 +1737,7 @@
       const initialMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
       setLayoutMode(initialMode, true);
       switchTab('overview');
+      fetchLiveSnow(false);
       lucide.createIcons();
     });
   </script>
