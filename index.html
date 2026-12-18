@@ -463,7 +463,7 @@
                   </li>
                   <li class="flex items-start gap-2.5">
                     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                    <span><strong class="text-slate-800">訂房＆交通分工</strong>：柏愷負責 JUNIYA Myoko 與 APA 飯店訂房＆接駁聯繫；奐揚負責新幹線 3 人訂票（已綁定各自 IC 卡直接刷進）與 1/1 暫訂晚餐。</span>
+                    <span><strong class="text-slate-800">訂房＆交通分工</strong>：柏愷負責 JUNIYA Myoko 與 APA 飯店訂房＆接駁聯繫；奐揚負責新幹線 3 人訂票（已綁定各自 IC 卡直接刷進）、Skyliner 3 人去回單程票與 1/1 暫訂晚餐。</span>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <i data-lucide="snowflake" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
@@ -646,8 +646,11 @@
                     <i data-lucide="scan-face" class="w-5 h-5"></i>
                   </span>
                   <div>
-                    <h3 class="text-sm font-bold text-slate-900">京成 Skyliner「Face Check in Go」刷臉搭車流程</h3>
-                    <p class="text-xs text-slate-500">官網線上單程優惠 ¥2,310（現場 ¥2,580）｜車程約 41 分鐘｜去回需分開買單程並各自註冊人臉</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-sm font-bold text-slate-900">京成 Skyliner「Face Check in Go」刷臉搭車流程</h3>
+                      <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[11px] font-bold">去回已購票</span>
+                    </div>
+                    <p class="text-xs text-slate-500">已購去回單程票各 3 張（¥2,310/人，共 ¥13,860）｜車程約 41 分鐘｜去回需各自註冊人臉</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
@@ -658,6 +661,32 @@
                     回程：京成上野 → 成田 T2
                   </button>
                 </div>
+              </div>
+              <div class="adaptive-grid-2 text-xs mb-3">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-slate-800">去程｜2026/12/31 (四)</div>
+                    <div class="text-slate-600 mt-0.5">成田 T2·3 → 京成上野｜成人 3 人｜¥6,930</div>
+                  </div>
+                  <button onclick="copyText('91-430487753', '去程 Skyliner 引換編號 91-430487753')" class="px-2 py-1 rounded bg-white border border-slate-200 font-mono-code font-bold text-[11px] flex items-center gap-1 hover:bg-slate-100 shrink-0">
+                    91-430487753 <i data-lucide="copy" class="w-3 h-3 text-slate-400"></i>
+                  </button>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-slate-800">回程｜2027/01/06 (三)</div>
+                    <div class="text-slate-600 mt-0.5">京成上野 → 成田 T2·3｜成人 3 人｜¥6,930</div>
+                  </div>
+                  <button onclick="copyText('91-430287757', '回程 Skyliner 引換編號 91-430287757')" class="px-2 py-1 rounded bg-white border border-slate-200 font-mono-code font-bold text-[11px] flex items-center gap-1 hover:bg-slate-100 shrink-0">
+                    91-430287757 <i data-lucide="copy" class="w-3 h-3 text-slate-400"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="mb-4 p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-indigo-900">
+                <span>代表人：HuanYang Lin｜有效期限：2027/01/17｜去回兩張票需各自註冊人臉（4 位數 PIN 碼與備用 QR 碼請見 Gmail 確認信）。</span>
+                <a href="https://skyliner.ec.keisei.co.jp/ecp/U_WB_10_10.action?lk=zht&amp;gc=keisei" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold inline-flex items-center gap-1 shrink-0 transition-colors">
+                  人臉登錄／查詢 <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
               </div>
               <div id="skyliner-steps" class="adaptive-grid-4"></div>
             </div>
@@ -1033,7 +1062,7 @@
         events: [
           { who: 'all', time: '02:00（穩妥）或 04:00（較趕）', title: '日豪客運 1250（新竹轉運站 → 桃園機場 T1）', desc: '車程約 60–70 分；IT200 05:50 關櫃，建議搭 02:00 最保險。務必提前 3 日預約座位並確認雪板袋託運規定。' },
           { who: 'all', time: '06:35 – 10:35', title: '台灣虎航 IT200（桃園 T1 → 成田 T2）', desc: '奐揚訂位代號 FC8IKK（座位 6C，20kg + 大型雪板袋）；三人抵成田 T2 領行李入境。' },
-          { who: 'all', time: '約 11:30 – 12:15', title: '京成 Skyliner 刷臉進站 → 京成上野', desc: '成田 T2 B1F 走 Face Check in Go 閘門 3 人同進，閘門後領 3 張席次票；抵京成上野走人工窗口出站。' },
+          { who: 'all', time: '約 11:30 – 12:15', title: '京成 Skyliner 刷臉進站 → 京成上野', desc: '引換編號 91-430487753（已付 ¥6,930）｜成田 T2 B1F 走 Face Check in Go 閘門 3 人同進，閘門後領 3 張席次票；抵京成上野走人工窗口出站。' },
           { who: 'hy', time: '約 12:20 – 14:20', title: '御茶之水雪具街買 Snowboard Boots / Binding', desc: '直接拖著雪板袋前往（不寄放行李）。時間較緊湊，建議跳過坐下吃午餐，改買驛弁帶上新幹線吃，預留返回 JR 上野站進站緩衝。', highlight: true },
           { who: 'kh', time: '約 12:20 – 14:40', title: '上野周邊自由用餐＆逛街休息', desc: '不去雪具店，可於上野輕鬆吃午餐、逛街，14:45 前至 JR 上野站北陸新幹線閘口與奐揚會合。' },
           { who: 'all', time: '14:58 – 16:13', title: '北陸新幹線 Kagayaki 539（上野 → 長野）', desc: '三人會合搭車｜代號 E49932｜2號車 8A/8B/8C｜已綁定 3 張 IC 卡直接刷卡進站。' },
@@ -1095,7 +1124,7 @@
         day: 7, date: '01/06 (三)', shortTitle: '上野採買・返台・日豪回新竹', badge: '返程', badgeColor: 'bg-rose-100 text-rose-800',
         events: [
           { who: 'all', time: '10:00 前', title: 'APA 飯店退房、行李與雪板袋寄放櫃台', desc: '退房後輕裝於上野阿美橫丁、多慶屋最後採買。' },
-          { who: 'all', time: '最晚 15:00', title: '領行李步行 1 分鐘至京成上野搭 Skyliner', desc: '走 Face Check in Go 刷臉進站 → 領 3 張指定席票 → 抵成田 T2 走人工窗口出站，搭電梯至 3F 出境大廳。', highlight: true },
+          { who: 'all', time: '最晚 15:00', title: '領行李步行 1 分鐘至京成上野搭 Skyliner', desc: '引換編號 91-430287757（已付 ¥6,930）｜走 Face Check in Go 刷臉進站 → 領 3 張指定席票 → 抵成田 T2 走人工窗口出站，搭電梯至 3F 出境大廳。', highlight: true },
           { who: 'all', time: '18:25 – 21:50', title: '台灣虎航 IT203（成田 T2 → 桃園 T1）', desc: '奐揚座位 7C（25kg + 大型雪板袋）｜起飛前 2.5 小時開櫃，17:40 準時關櫃。' },
           { who: 'all', time: '22:30 或 01:00 (1/7)', title: '日豪客運 1250（桃園機場 T1 → 新竹轉運站）', desc: '視下機通關與領雪板袋速度搭 22:30；若超過則下一班為隔日凌晨 01:00。' }
         ]
@@ -1125,9 +1154,10 @@
       { id: 'c4', cat: '已完成預訂', text: '[柏愷] APA 飯店〈京成上野站前〉2 晚已訂', done: true },
       { id: 'c5', cat: '已完成預訂', text: '[奐揚] Myoko Guiding Co. 1/2 野雪訂金 ¥47,000 付清', done: true },
       { id: 'c6', cat: '已完成預訂', text: '[奐揚] 12/17 補寄 Nick 裝備確認信（自備板＋租雪崩組）', done: true },
+      { id: 'c7', cat: '已完成預訂', text: '[奐揚] 京成 Skyliner 去回單程票（3人，91-430487753 / 91-430287757，共 ¥13,860）', done: true },
       // High priority pre-trip
       { id: 'p0', cat: '出發前必辦（高優先）', text: '[全體] 預約日豪客運 1250 往返座位（02-2975-3868 / @rihao）並確認雪板袋規範', done: false },
-      { id: 'p1', cat: '出發前必辦（高優先）', text: '[全體] 線上購買 Skyliner 去回單程票並註冊 Face Check in Go', done: false },
+      { id: 'p1', cat: '出發前必辦（高優先）', text: '[奐揚] 完成 Skyliner 去回兩張票的 Face Check in Go 人臉註冊', done: false },
       { id: 'p2', cat: '出發前必辦（高優先）', text: '[全體] 優先線上訂赤倉晚餐（提灯座 CHŌCHIN-ZA、Ginza Pizza）並敲定 4 晚餐廳', done: false },
       { id: 'p2b', cat: '出發前必辦（高優先）', text: '[全體] 12/29 23:00 前決定是否取消 1/1 GRILL & BAR MARK 暫訂', done: false },
       { id: 'p3', cat: '出發前必辦（高優先）', text: '[柏愷] 通知 JUNIYA 12/31 17:51 妙高高原站接駁與 1/4 早上送站', done: false },
@@ -1164,7 +1194,7 @@
 
     function loadChecklist() {
       try {
-        const raw = localStorage.getItem('myoko_trip_2026_checklist_v3');
+        const raw = localStorage.getItem('myoko_trip_2026_checklist_v4');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -1175,7 +1205,7 @@
 
     function saveChecklist() {
       try {
-        localStorage.setItem('myoko_trip_2026_checklist_v3', JSON.stringify(checklistItems));
+        localStorage.setItem('myoko_trip_2026_checklist_v4', JSON.stringify(checklistItems));
       } catch (e) {}
     }
 
